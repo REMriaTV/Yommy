@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  
+  /* Default (White/Nordic) */
+  --primary: 59 130 246; /* blue-500 */
+  --background-base: 255 255 255;
+  --text-base: 15 23 42;
+}
+
+/* A案: ビタミン・ヨミー (元気・親しみ・美味しそう) */
+.theme-vitamin {
+  --primary: 255 159 67; /* キャロットオレンジ #FF9F43 */
+  --secondary: 254 202 87; /* カスタードクリーム #FECA57 */
+  --background-base: 247 249 252; /* オフホワイト #F7F9FC */
+  --text-base: 60 60 60;
+  background-color: rgb(247, 249, 252) !important;
+}
+
+/* B案: ベリー・ヨミー (大人かわいい・モダン・北欧) */
+.theme-berry {
+  --primary: 255 107 107; /* サーモンベリー #FF6B6B */
+  --secondary: 84 110 122; /* スレートブルー #546E7A */
+  --background-base: 255 255 255; /* スノーホワイト #FFFFFF */
+  --text-base: 45 52 54;
+  background-color: rgb(255, 255, 255) !important;
+}
+
+/* C案: ミント・ヨミー (知育・安心・清潔感) */
+.theme-mint {
+  --primary: 29 209 161; /* フレッシュミント #1DD1A1 */
+  --secondary: 249 202 36; /* レモンイエロー #F9CA24 */
+  --background-base: 241 242 246; /* ペールグレー #F1F2F6 */
+  --text-base: 47 53 66;
+  background-color: rgb(241, 242, 246) !important;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-m-plus-rounded);
+  
+  /* テーマカラーをTailwindで使用可能にする */
+  --color-primary: rgb(var(--primary));
+  --color-background-base: rgb(var(--background-base));
+  --color-text-base: rgb(var(--text-base));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background-color: rgb(var(--background-base));
+  color: rgb(var(--text-base));
+  font-family: var(--font-m-plus-rounded), "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Yommyロゴのアニメーション */
+@keyframes yommy-eat {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg); 
+  }
+  25% { 
+    transform: scale(1.05) rotate(-2deg); 
+  }
+  75% { 
+    transform: scale(1.05) rotate(2deg); 
+  }
+}
+
+.yommy-animate {
+  animation: yommy-eat 2s ease-in-out infinite;
+}
+
+@keyframes yommy-blink {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.3; }
+}
+
+.yommy-blink {
+  animation: yommy-blink 3s ease-in-out infinite;
+}
+
+/* 成功メッセージのアニメーション */
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: slide-in-from-top 0.3s ease-out;
+}
+
+/* Yommy成功メッセージのアニメーション */
+@keyframes yommy-success {
+  0% { 
+    transform: scale(0.8) rotate(-10deg); 
+    opacity: 0;
+  }
+  50% { 
+    transform: scale(1.1) rotate(5deg); 
+  }
+  100% { 
+    transform: scale(1) rotate(0deg); 
+    opacity: 1;
+  }
+}
+
+.yommy-success-animate {
+  animation: yommy-success 0.6s ease-out;
+}
+
+/* 縦書きモード用のスタイル */
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* 印刷用スタイル */
+@media print {
+  /* ページ設定 */
+  @page {
+    margin: 2cm 1.5cm;
+    size: A4;
+  }
+
+  /* 1. まず、ページ上の全要素を非表示にする */
+  body * {
+    visibility: hidden;
+    height: auto; /* 高さをリセット */
+  }
+
+  /* 2. 印刷したい対象だけを可視化する */
+  #print-target,
+  #print-target * {
+    visibility: visible;
+  }
+
+  /* 3. 印刷対象を強制的にページの左上 (0,0) に配置し、幅を最大化する */
+  #print-target {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important; /* スクロールさせずに全展開 */
+    background-color: white !important;
+    color: black !important;
+  }
+
+  /* 4. 改ページ設定 (ルビが千切れないように) */
+  ruby {
+    break-inside: avoid;
+  }
+
+  /* ページ区切りテキストの改ページ制御 */
+  .page-break-marker {
+    page-break-before: always !important;
+    display: block !important;
+    margin-top: 1cm !important;
+    margin-bottom: 1cm !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    border-top: 1px solid #333 !important;
+    border-bottom: 1px solid #333 !important;
+    padding: 0.5cm 0 !important;
+    color: black !important;
+    background: white !important;
+  }
+}
