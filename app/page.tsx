@@ -27,34 +27,20 @@ export default function Home() {
   const [manualText, setManualText] = useState<string>("");
   const [isHelpOpen, setIsHelpOpen] = useState<boolean>(false); // ヘルプモーダル
   const [isIntroOpen, setIsIntroOpen] = useState<boolean>(true); // 初回表示時に自動で開く（イントロモーダル）
-  const [theme, setTheme] = useState<"default" | "vitamin" | "berry" | "mint">("vitamin"); // デフォルトをビタミンに
   const [showSuccess, setShowSuccess] = useState<boolean>(false); // 処理完了時の成功メッセージ
   const prevTextRef = useRef<string>("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // テーマをbodyに適用
+  // Mintテーマをbodyに適用（固定）
   useEffect(() => {
-    // 既存のテーマクラスを全て削除
-    document.body.classList.remove("theme-vitamin", "theme-berry", "theme-mint");
-    
-    // デフォルト以外の場合はテーマクラスを追加
-    if (theme !== "default") {
-      document.body.classList.add(`theme-${theme}`);
-    }
-    
-    // 背景色を直接適用（確実に反映させるため）
-    const bgColor = 
-      theme === "vitamin" ? "rgb(247, 249, 252)" :
-      theme === "berry" ? "rgb(255, 255, 255)" :
-      theme === "mint" ? "rgb(241, 242, 246)" : "rgb(249, 250, 251)";
-    
+    const bgColor = "rgb(236, 253, 245)"; // 薄いミント
     document.body.style.backgroundColor = bgColor;
-    document.body.style.color = `rgb(var(--text-base))`;
+    document.body.style.color = "rgb(31, 41, 55)"; // ダークグレー
     
     // ルート要素にも背景色を設定
     const rootElement = document.documentElement;
     rootElement.style.backgroundColor = bgColor;
-  }, [theme]);
+  }, []);
 
   // フォントサイズのマッピング
   const fontSizeMap = ["text-sm", "text-base", "text-lg", "text-xl", "text-2xl"];
@@ -351,158 +337,93 @@ export default function Home() {
     }
   }, [hasContent, isLoading, hasError]);
 
-  // テーマに応じた背景色を取得
-  const getBackgroundColor = () => {
-    switch (theme) {
-      case "vitamin":
-        return "rgb(247, 249, 252)";
-      case "berry":
-        return "rgb(255, 255, 255)";
-      case "mint":
-        return "rgb(241, 242, 246)";
-      default:
-        return "rgb(249, 250, 251)";
-    }
-  };
-
-  // テーマに応じたプライマリカラーを取得
-  const getPrimaryColor = () => {
-    switch (theme) {
-      case "vitamin":
-        return "rgb(255, 159, 67)"; // キャロットオレンジ #FF9F43
-      case "berry":
-        return "rgb(255, 107, 107)"; // サーモンベリー #FF6B6B
-      case "mint":
-        return "rgb(29, 209, 161)"; // フレッシュミント #1DD1A1
-      default:
-        return "rgb(59, 130, 246)"; // デフォルトブルー
-    }
-  };
-
-  // テーマに応じたセカンダリカラーを取得
-  const getSecondaryColor = () => {
-    switch (theme) {
-      case "vitamin":
-        return "rgb(254, 202, 87)"; // カスタードクリーム #FECA57
-      case "berry":
-        return "rgb(84, 110, 122)"; // スレートブルー #546E7A
-      case "mint":
-        return "rgb(249, 202, 36)"; // レモンイエロー #F9CA24
-      default:
-        return "rgb(59, 130, 246)"; // デフォルトブルー
-    }
+  // Mintテーマのカラー（固定）
+  const mintColors = {
+    primary: "rgb(134, 239, 172)", // ミントグリーン（メイン） #86EFAC
+    primaryDark: "rgb(74, 222, 128)", // ミントグリーン（濃い） #4ADE80
+    accent: "rgb(253, 224, 71)", // レモンイエロー（アクセント） #FDE047
+    background: "rgb(236, 253, 245)", // 薄いミント #ECFDF5
+    text: "rgb(31, 41, 55)", // ダークグレー #1F2937
   };
 
   return (
     <div 
       className="min-h-screen"
       style={{
-        backgroundColor: getBackgroundColor(),
-        color: `rgb(var(--text-base))`
+        backgroundColor: mintColors.background,
+        color: mintColors.text
       }}
     >
       {/* ヘッダー */}
       <header 
-        className="print:hidden bg-white border-b shadow-sm"
+        className="print:hidden border-b shadow-sm"
         style={{
-          backgroundColor: theme === "vitamin" ? "rgb(247, 249, 252)" : 
-                           theme === "berry" ? "rgb(255, 255, 255)" :
-                           theme === "mint" ? "rgb(241, 242, 246)" : "white"
+          backgroundColor: mintColors.primary, // ミントグリーン
         }}
       >
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <YommyLogo theme={theme} size="md" animate={true} />
+              <YommyLogo theme="mint" size="md" animate={true} />
               <div>
                 <h1 
                   className="text-4xl font-bold tracking-wider flex items-center gap-2"
-                  style={{ color: `rgb(var(--text-base))` }}
+                  style={{ color: mintColors.text }}
                 >
                   <span>Yommy</span>
                 </h1>
                 <p 
                   className="text-sm mt-1"
-                  style={{ color: `rgb(var(--text-base) / 0.7)` }}
+                  style={{ color: `${mintColors.text}CC` }}
                 >
                   PDF・テキスト・画像ファイルからルビ付きテキストを生成
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              {/* テーマ選択 */}
-              <div className="flex items-center gap-2 bg-gray-50 rounded-full p-1 border border-gray-200">
-                <button
-                  onClick={() => setTheme("default")}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                    theme === "default"
-                      ? "bg-white text-gray-900 shadow-sm"
-                      : "text-gray-600 hover:text-gray-900"
-                  )}
-                  title="デフォルト"
-                >
-                  デフォルト
-                </button>
-                <button
-                  onClick={() => setTheme("vitamin")}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                    theme === "vitamin"
-                      ? "bg-white shadow-sm"
-                      : "text-gray-600 hover:text-orange-600"
-                  )}
-                  style={{
-                    color: theme === "vitamin" ? "rgb(255, 159, 67)" : undefined
-                  }}
-                  title="ビタミン・ヨミー"
-                >
-                  ビタミン
-                </button>
-                <button
-                  onClick={() => setTheme("berry")}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                    theme === "berry"
-                      ? "bg-white shadow-sm"
-                      : "text-gray-600 hover:text-pink-600"
-                  )}
-                  style={{
-                    color: theme === "berry" ? "rgb(255, 107, 107)" : undefined
-                  }}
-                  title="ベリー・ヨミー"
-                >
-                  ベリー
-                </button>
-                <button
-                  onClick={() => setTheme("mint")}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
-                    theme === "mint"
-                      ? "bg-white shadow-sm"
-                      : "text-gray-600 hover:text-teal-600"
-                  )}
-                  style={{
-                    color: theme === "mint" ? "rgb(29, 209, 161)" : undefined
-                  }}
-                  title="ミント・ヨミー"
-                >
-                  ミント
-                </button>
-              </div>
+              {/* Yommyについて Button（デスクトップ） */}
+              <button
+                onClick={() => setIsIntroOpen(true)}
+                className={cn(
+                  "hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full",
+                  "bg-white border border-green-200 text-slate-700",
+                  "hover:shadow-md hover:border-green-400 hover:text-green-700",
+                  "transition-all duration-200",
+                  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                )}
+              >
+                <Info className="w-5 h-5" />
+                <span className="font-medium">Yommyについて</span>
+              </button>
               
+              {/* 使い方ガイド Button（デスクトップ） */}
               <button
                 onClick={() => setIsHelpOpen(true)}
                 className={cn(
-                  "flex items-center gap-2 px-5 py-2.5 rounded-full",
-                  "bg-white border border-gray-200 text-slate-700",
-                  "hover:shadow-md hover:border-blue-300 hover:text-blue-600",
+                  "hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full",
+                  "bg-white border border-green-200 text-slate-700",
+                  "hover:shadow-md hover:border-green-400 hover:text-green-700",
                   "transition-all duration-200",
-                  "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
                 )}
               >
                 <BookOpen className="w-5 h-5" />
                 <span className="font-medium">使い方ガイド</span>
+              </button>
+              
+              {/* 使い方ガイド Button（モバイル：?アイコン） */}
+              <button
+                onClick={() => setIsHelpOpen(true)}
+                className={cn(
+                  "md:hidden flex items-center justify-center w-10 h-10 rounded-full",
+                  "bg-white border border-green-200 text-slate-700",
+                  "hover:shadow-md hover:border-green-400 hover:text-green-700",
+                  "transition-all duration-200",
+                  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                )}
+                aria-label="使い方ガイド"
+              >
+                <BookOpen className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -515,33 +436,23 @@ export default function Home() {
           {/* 左カラム: ファイルプレビュー */}
           <aside className="print:hidden md:w-1/2 flex flex-col">
             <div 
-              className="border rounded-lg shadow-sm p-4 mb-4"
-              style={{
-                backgroundColor: theme === "vitamin" ? "rgb(247, 249, 252)" : 
-                                 theme === "berry" ? "rgb(255, 255, 255)" :
-                                 theme === "mint" ? "rgb(241, 242, 246)" : "white"
-              }}
+              className="border rounded-lg shadow-sm p-4 mb-4 bg-white"
             >
               <h2 
                 className="text-lg font-semibold mb-2"
-                style={{ color: `rgb(var(--text-base))` }}
+                style={{ color: mintColors.text }}
               >
                 ファイルプレビュー
               </h2>
               <FileDropZone
                 onFileSelect={handleFileSelect}
                 isLoading={isPdfLoading || isOcrLoading || isTextFileLoading}
-                theme={theme}
+                theme="mint"
               />
             </div>
             
             <div 
-              className="flex-1 border rounded-lg shadow-sm overflow-hidden"
-              style={{
-                backgroundColor: theme === "vitamin" ? "rgb(247, 249, 252)" : 
-                                 theme === "berry" ? "rgb(255, 255, 255)" :
-                                 theme === "mint" ? "rgb(241, 242, 246)" : "white"
-              }}
+              className="flex-1 border rounded-lg shadow-sm overflow-hidden bg-white"
             >
               {fileUrl ? (
                 <div className="h-full overflow-auto p-4">
@@ -597,7 +508,7 @@ export default function Home() {
                 isVertical={isVertical}
                 onToggleEditMode={handleToggleEditMode}
                 isEditMode={isEditMode}
-                primaryColor={getPrimaryColor()}
+                primaryColor={mintColors.primaryDark}
                 disabled={!hasContent || isLoading}
               />
             </div>
@@ -605,12 +516,7 @@ export default function Home() {
             {/* ルビ付きテキスト表示 / 原文編集モード */}
             <div 
               id="print-target" 
-              className="flex-1 shadow-lg rounded-lg overflow-auto"
-              style={{
-                backgroundColor: theme === "vitamin" ? "rgb(247, 249, 252)" : 
-                                 theme === "berry" ? "rgb(255, 255, 255)" :
-                                 theme === "mint" ? "rgb(241, 242, 246)" : "white"
-              }}
+              className="flex-1 shadow-lg rounded-lg overflow-auto bg-white"
             >
               {isEditMode ? (
                 // 原文編集モード
@@ -666,7 +572,7 @@ export default function Home() {
                 </div>
               ) : isLoading ? (
                 <YommyLoading
-                  theme={theme}
+                  theme="mint"
                   message="MOGU MOGU..."
                   progress={isOcrLoading ? ocrProgress : undefined}
                 />
@@ -682,7 +588,7 @@ export default function Home() {
                   {/* 成功メッセージ（一時表示） */}
                   {showSuccess && (
                     <div className="absolute top-4 right-4 z-10 bg-white rounded-lg shadow-lg p-4 border-2 animate-in fade-in slide-in-from-top-2">
-                      <YommySuccess theme={theme} message="Yummy!" />
+                      <YommySuccess theme="mint" message="Yummy!" />
                     </div>
                   )}
                   <RubyTextDisplay
@@ -711,7 +617,7 @@ export default function Home() {
       <YommyIntroModal 
         isOpen={isIntroOpen} 
         onClose={() => setIsIntroOpen(false)} 
-        theme={theme}
+        theme="mint"
       />
       
       {/* ヘルプモーダル */}

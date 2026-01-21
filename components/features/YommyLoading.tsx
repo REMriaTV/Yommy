@@ -18,26 +18,25 @@ interface YommyLoadingProps {
  * @param progress - 進捗率（0-100、オプション）
  */
 export function YommyLoading({ 
-  theme = "vitamin", 
+  theme = "mint", 
   message = "MOGU MOGU...",
   progress 
 }: YommyLoadingProps) {
+  // Mintテーマ固定
+  const mintColor = "#86EFAC"; // ミントグリーン（メイン）
+  
   return (
     <div className="flex flex-col items-center justify-center h-full p-8">
       {/* Yommyロゴ（大きく、アニメーション付き） */}
       <div className="mb-6">
-        <YommyLogo theme={theme} size="lg" animate={true} />
+        <YommyLogo theme="mint" size="lg" animate={true} />
       </div>
       
       {/* メッセージ */}
       <div className="text-center mb-4">
         <p 
           className="text-2xl font-bold mb-2"
-          style={{ 
-            color: theme === "vitamin" ? "#FF9F43" :
-                   theme === "berry" ? "#FF6B6B" :
-                   theme === "mint" ? "#1DD1A1" : "#3B82F6"
-          }}
+          style={{ color: mintColor }}
         >
           {message}
         </p>
@@ -53,9 +52,7 @@ export function YommyLoading({
             className="h-full transition-all duration-300 rounded-full"
             style={{
               width: `${progress}%`,
-              backgroundColor: theme === "vitamin" ? "#FF9F43" :
-                             theme === "berry" ? "#FF6B6B" :
-                             theme === "mint" ? "#1DD1A1" : "#3B82F6"
+              backgroundColor: mintColor
             }}
           />
         </div>

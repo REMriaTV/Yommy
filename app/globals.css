@@ -4,37 +4,16 @@
   --background: #ffffff;
   --foreground: #171717;
   
-  /* Default (White/Nordic) */
-  --primary: 59 130 246; /* blue-500 */
-  --background-base: 255 255 255;
-  --text-base: 15 23 42;
+  /* Mint Yommy テーマ（固定） */
+  --primary: 134 239 172; /* ミントグリーン（メイン） #86EFAC */
+  --primary-dark: 74 222 128; /* ミントグリーン（濃い） #4ADE80 */
+  --accent: 253 224 71; /* レモンイエロー（アクセント） #FDE047 */
+  --background-base: 236 253 245; /* 薄いミント #ECFDF5 */
+  --text-base: 31 41 55; /* ダークグレー #1F2937 */
 }
 
-/* A案: ビタミン・ヨミー (元気・親しみ・美味しそう) */
-.theme-vitamin {
-  --primary: 255 159 67; /* キャロットオレンジ #FF9F43 */
-  --secondary: 254 202 87; /* カスタードクリーム #FECA57 */
-  --background-base: 247 249 252; /* オフホワイト #F7F9FC */
-  --text-base: 60 60 60;
-  background-color: rgb(247, 249, 252) !important;
-}
-
-/* B案: ベリー・ヨミー (大人かわいい・モダン・北欧) */
-.theme-berry {
-  --primary: 255 107 107; /* サーモンベリー #FF6B6B */
-  --secondary: 84 110 122; /* スレートブルー #546E7A */
-  --background-base: 255 255 255; /* スノーホワイト #FFFFFF */
-  --text-base: 45 52 54;
-  background-color: rgb(255, 255, 255) !important;
-}
-
-/* C案: ミント・ヨミー (知育・安心・清潔感) */
-.theme-mint {
-  --primary: 29 209 161; /* フレッシュミント #1DD1A1 */
-  --secondary: 249 202 36; /* レモンイエロー #F9CA24 */
-  --background-base: 241 242 246; /* ペールグレー #F1F2F6 */
-  --text-base: 47 53 66;
-  background-color: rgb(241, 242, 246) !important;
+body {
+  background-color: rgb(236, 253, 245) !important;
 }
 
 @theme inline {
@@ -56,8 +35,8 @@
 }
 
 body {
-  background-color: rgb(var(--background-base));
-  color: rgb(var(--text-base));
+  background-color: rgb(236, 253, 245) !important; /* 薄いミント #ECFDF5 */
+  color: rgb(31, 41, 55); /* ダークグレー #1F2937 */
   font-family: var(--font-m-plus-rounded), "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
 }

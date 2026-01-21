@@ -16,25 +16,24 @@ interface YommySuccessProps {
  * @param message - カスタムメッセージ（デフォルト: "Yummy!"）
  */
 export function YommySuccess({ 
-  theme = "vitamin", 
+  theme = "mint", 
   message = "Yummy!"
 }: YommySuccessProps) {
+  // Mintテーマ固定
+  const mintColor = "#86EFAC"; // ミントグリーン（メイン）
+  
   return (
     <div className="flex flex-col items-center justify-center p-4">
       {/* Yommyロゴ（小さめ、成功アニメーション付き） */}
       <div className="mb-3 yommy-success-animate">
-        <YommyLogo theme={theme} size="md" animate={false} />
+        <YommyLogo theme="mint" size="md" animate={false} />
       </div>
       
       {/* メッセージ */}
       <div className="text-center">
         <p 
           className="text-xl font-bold"
-          style={{ 
-            color: theme === "vitamin" ? "#FF9F43" :
-                   theme === "berry" ? "#FF6B6B" :
-                   theme === "mint" ? "#1DD1A1" : "#3B82F6"
-          }}
+          style={{ color: mintColor }}
         >
           {message}
         </p>

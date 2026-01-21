@@ -21,19 +21,11 @@ interface FileDropZoneProps {
 export function FileDropZone({
   onFileSelect,
   isLoading = false,
-  theme = "vitamin",
+  theme = "mint",
 }: FileDropZoneProps) {
   const getThemeColor = () => {
-    switch (theme) {
-      case "vitamin":
-        return "#FF9F43";
-      case "berry":
-        return "#FF6B6B";
-      case "mint":
-        return "#1DD1A1";
-      default:
-        return "#3B82F6";
-    }
+    // Mintテーマ固定
+    return "#86EFAC"; // ミントグリーン（メイン）
   };
 
   const themeColor = getThemeColor();
