@@ -79,9 +79,9 @@ export function YommyIntroModal({ isOpen, onClose, theme = "vitamin" }: YommyInt
           {/* コンテンツ */}
           <div className="p-6 space-y-6">
             {/* タッチライン */}
-            <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-100">
+            <div className="bg-gradient-to-r from-rose-50 to-pink-50 rounded-xl p-6 border border-rose-100">
               <div className="flex items-center gap-3 mb-3">
-                <Sparkles className="w-6 h-6 text-green-500" />
+                <Sparkles className="w-6 h-6 text-rose-500" />
                 <h3 className="text-xl font-bold text-slate-800">タッチライン</h3>
               </div>
               <div className="space-y-2">
@@ -144,8 +144,8 @@ export function YommyIntroModal({ isOpen, onClose, theme = "vitamin" }: YommyInt
               </div>
               <div className="space-y-4">
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
-                    <span className="text-green-600 font-bold text-sm">1</span>
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center">
+                    <span className="text-rose-600 font-bold text-sm">1</span>
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold text-slate-800 mb-1">Before（入力）</h4>
@@ -159,25 +159,25 @@ export function YommyIntroModal({ isOpen, onClose, theme = "vitamin" }: YommyInt
                 </div>
                 
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
-                    <span className="text-green-600 font-bold text-sm">2</span>
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center">
+                    <span className="text-rose-600 font-bold text-sm">2</span>
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold text-slate-800 mb-1">Process（処理中）</h4>
                     <p className="text-sm text-slate-600 mb-2">
-                      Yommyが<strong className="text-green-600">「MOGU MOGU...（モグモグ）」</strong>と漢字を噛み砕く
+                      Yommyが<strong className="text-rose-600">「MOGU MOGU...（モグモグ）」</strong>と漢字を噛み砕く
                     </p>
                   </div>
                 </div>
                 
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
-                    <span className="text-green-600 font-bold text-sm">3</span>
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center">
+                    <span className="text-rose-600 font-bold text-sm">3</span>
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold text-slate-800 mb-1">After（出力）</h4>
                     <p className="text-sm text-slate-600 mb-2">
-                      <strong className="text-green-600">「Yummy!（ごちそうさま！）」</strong>という吹き出しと共に、ルビが振られた読みやすいデータが出てくる
+                      <strong className="text-rose-600">「Yummy!（ごちそうさま！）」</strong>という吹き出しと共に、ルビが振られた読みやすいデータが出てくる
                     </p>
                     <p className="text-sm text-slate-500 italic">
                       → 先生：「よし、Yommyのおかげで準備完了！」
@@ -196,7 +196,7 @@ export function YommyIntroModal({ isOpen, onClose, theme = "vitamin" }: YommyInt
                     <strong>👨‍🏫 先生A:</strong> 「来週の留学生向けのプリント、まだ漢字のまま？」
                   </p>
                   <p className="text-slate-700">
-                    <strong>👩‍🏫 先生B:</strong> 「あ、大丈夫です。あとで<strong className="text-green-600">Yommyに食べさせとく</strong>んで！」
+                    <strong>👩‍🏫 先生B:</strong> 「あ、大丈夫です。あとで<strong className="text-rose-600">Yommyに食べさせとく</strong>んで！」
                   </p>
                   <p className="text-slate-700">
                     <strong>👨‍🏫 先生A:</strong> 「おっけー、Yommyによろしく」

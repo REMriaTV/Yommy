@@ -31,11 +31,11 @@ export default function Home() {
   const prevTextRef = useRef<string>("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Mintテーマをbodyに適用（固定）
+  // Berryテーマをbodyに適用（固定）
   useEffect(() => {
-    const bgColor = "rgb(236, 253, 245)"; // 薄いミント
+    const bgColor = "rgb(255, 241, 242)"; // 薄いピンク
     document.body.style.backgroundColor = bgColor;
-    document.body.style.color = "rgb(31, 41, 55)"; // ダークグレー
+    document.body.style.color = "rgb(51, 65, 85)"; // スレートブルー（濃い）
     
     // ルート要素にも背景色を設定
     const rootElement = document.documentElement;
@@ -337,44 +337,45 @@ export default function Home() {
     }
   }, [hasContent, isLoading, hasError]);
 
-  // Mintテーマのカラー（固定）
-  const mintColors = {
-    primary: "rgb(134, 239, 172)", // ミントグリーン（メイン） #86EFAC
-    primaryDark: "rgb(74, 222, 128)", // ミントグリーン（濃い） #4ADE80
-    accent: "rgb(253, 224, 71)", // レモンイエロー（アクセント） #FDE047
-    background: "rgb(236, 253, 245)", // 薄いミント #ECFDF5
-    text: "rgb(31, 41, 55)", // ダークグレー #1F2937
+  // Berryテーマのカラー（固定）
+  const berryColors = {
+    primary: "rgb(253, 164, 175)", // サーモンピンク（メイン） #FDA4AF
+    primaryDark: "rgb(251, 113, 133)", // ベリーピンク（濃い） #FB7185
+    accent: "rgb(71, 85, 105)", // スレートブルー（アクセント） #475569
+    accentDark: "rgb(51, 65, 85)", // スレートブルー（濃い） #334155
+    background: "rgb(255, 241, 242)", // 薄いピンク #FFF1F2
+    text: "rgb(51, 65, 85)", // スレートブルー（濃い） #334155
   };
 
   return (
     <div 
       className="min-h-screen"
       style={{
-        backgroundColor: mintColors.background,
-        color: mintColors.text
+        backgroundColor: berryColors.background,
+        color: berryColors.text
       }}
     >
       {/* ヘッダー */}
       <header 
         className="print:hidden border-b shadow-sm"
         style={{
-          backgroundColor: mintColors.primary, // ミントグリーン
+          backgroundColor: berryColors.primary, // サーモンピンク
         }}
       >
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <YommyLogo theme="mint" size="md" animate={true} />
+              <YommyLogo theme="berry" size="md" animate={true} />
               <div>
                 <h1 
                   className="text-4xl font-bold tracking-wider flex items-center gap-2"
-                  style={{ color: mintColors.text }}
+                  style={{ color: berryColors.text }}
                 >
                   <span>Yommy</span>
                 </h1>
                 <p 
                   className="text-sm mt-1"
-                  style={{ color: `${mintColors.text}CC` }}
+                  style={{ color: `${berryColors.text}CC` }}
                 >
                   PDF・テキスト・画像ファイルからルビ付きテキストを生成
                 </p>
@@ -386,10 +387,10 @@ export default function Home() {
                 onClick={() => setIsIntroOpen(true)}
                 className={cn(
                   "hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full",
-                  "bg-white border border-green-200 text-slate-700",
-                  "hover:shadow-md hover:border-green-400 hover:text-green-700",
+                  "bg-white border border-rose-200 text-slate-700",
+                  "hover:shadow-md hover:border-rose-400 hover:text-rose-700",
                   "transition-all duration-200",
-                  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                  "focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"
                 )}
               >
                 <Info className="w-5 h-5" />
@@ -401,10 +402,10 @@ export default function Home() {
                 onClick={() => setIsHelpOpen(true)}
                 className={cn(
                   "hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full",
-                  "bg-white border border-green-200 text-slate-700",
-                  "hover:shadow-md hover:border-green-400 hover:text-green-700",
+                  "bg-white border border-rose-200 text-slate-700",
+                  "hover:shadow-md hover:border-rose-400 hover:text-rose-700",
                   "transition-all duration-200",
-                  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                  "focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"
                 )}
               >
                 <BookOpen className="w-5 h-5" />
@@ -416,10 +417,10 @@ export default function Home() {
                 onClick={() => setIsHelpOpen(true)}
                 className={cn(
                   "md:hidden flex items-center justify-center w-10 h-10 rounded-full",
-                  "bg-white border border-green-200 text-slate-700",
-                  "hover:shadow-md hover:border-green-400 hover:text-green-700",
+                  "bg-white border border-rose-200 text-slate-700",
+                  "hover:shadow-md hover:border-rose-400 hover:text-rose-700",
                   "transition-all duration-200",
-                  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                  "focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"
                 )}
                 aria-label="使い方ガイド"
               >
@@ -440,14 +441,14 @@ export default function Home() {
             >
               <h2 
                 className="text-lg font-semibold mb-2"
-                style={{ color: mintColors.text }}
+                style={{ color: berryColors.text }}
               >
                 ファイルプレビュー
               </h2>
               <FileDropZone
                 onFileSelect={handleFileSelect}
                 isLoading={isPdfLoading || isOcrLoading || isTextFileLoading}
-                theme="mint"
+                theme="berry"
               />
             </div>
             
@@ -508,7 +509,7 @@ export default function Home() {
                 isVertical={isVertical}
                 onToggleEditMode={handleToggleEditMode}
                 isEditMode={isEditMode}
-                primaryColor={mintColors.primaryDark}
+                primaryColor={berryColors.primaryDark}
                 disabled={!hasContent || isLoading}
               />
             </div>
@@ -572,7 +573,7 @@ export default function Home() {
                 </div>
               ) : isLoading ? (
                 <YommyLoading
-                  theme="mint"
+                  theme="berry"
                   message="MOGU MOGU..."
                   progress={isOcrLoading ? ocrProgress : undefined}
                 />
@@ -588,7 +589,7 @@ export default function Home() {
                   {/* 成功メッセージ（一時表示） */}
                   {showSuccess && (
                     <div className="absolute top-4 right-4 z-10 bg-white rounded-lg shadow-lg p-4 border-2 animate-in fade-in slide-in-from-top-2">
-                      <YommySuccess theme="mint" message="Yummy!" />
+                      <YommySuccess theme="berry" message="Yummy!" />
                     </div>
                   )}
                   <RubyTextDisplay
@@ -617,7 +618,7 @@ export default function Home() {
       <YommyIntroModal 
         isOpen={isIntroOpen} 
         onClose={() => setIsIntroOpen(false)} 
-        theme="mint"
+        theme="berry"
       />
       
       {/* ヘルプモーダル */}

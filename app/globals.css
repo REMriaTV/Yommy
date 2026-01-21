@@ -4,16 +4,13 @@
   --background: #ffffff;
   --foreground: #171717;
   
-  /* Mint Yommy テーマ（固定） */
-  --primary: 134 239 172; /* ミントグリーン（メイン） #86EFAC */
-  --primary-dark: 74 222 128; /* ミントグリーン（濃い） #4ADE80 */
-  --accent: 253 224 71; /* レモンイエロー（アクセント） #FDE047 */
-  --background-base: 236 253 245; /* 薄いミント #ECFDF5 */
-  --text-base: 31 41 55; /* ダークグレー #1F2937 */
-}
-
-body {
-  background-color: rgb(236, 253, 245) !important;
+  /* Berry Yommy テーマ（固定） */
+  --primary: 253 164 175; /* サーモンピンク（メイン） #FDA4AF */
+  --primary-dark: 251 113 133; /* ベリーピンク（濃い） #FB7185 */
+  --accent: 71 85 105; /* スレートブルー（アクセント） #475569 */
+  --accent-dark: 51 65 85; /* スレートブルー（濃い） #334155 */
+  --background-base: 255 241 242; /* 薄いピンク #FFF1F2 */
+  --text-base: 51 65 85; /* スレートブルー（濃い） #334155 */
 }
 
 @theme inline {
@@ -35,8 +32,8 @@ body {
 }
 
 body {
-  background-color: rgb(236, 253, 245) !important; /* 薄いミント #ECFDF5 */
-  color: rgb(31, 41, 55); /* ダークグレー #1F2937 */
+  background-color: rgb(255, 241, 242) !important; /* 薄いピンク #FFF1F2 */
+  color: rgb(51, 65, 85); /* スレートブルー（濃い） #334155 */
   font-family: var(--font-m-plus-rounded), "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
